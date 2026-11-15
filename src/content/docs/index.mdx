@@ -6,7 +6,6 @@ hero:
   tagline: |
     See your traffic in real time, and run everything as a single binary or Docker
     container, with no additional services to manage.
-    <br />Fully open source, licensed under the Apache License 2.0.
   actions:
     - text: Get started
       link: /getting-started
@@ -20,7 +19,14 @@ hero:
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 import { Image } from "astro:assets";
-import { ChartNoAxesCombined, CodeXml, Server, ShieldCheck, SlidersHorizontal, UsersRound } from "lucide-astro";
+import {
+  ChartNoAxesCombined,
+  CodeXml,
+  Server,
+  ShieldCheck,
+  SlidersHorizontal,
+  UsersRound,
+} from "lucide-astro";
 import DockerCommand from "../../components/DockerCommand.astro";
 import FeatureCard from "../../components/FeatureCard.astro";
 import img from "./../../assets/images/liwan-desktop-dark.png";
@@ -55,7 +61,8 @@ import img2 from "./../../assets/images/liwan-desktop.png";
 
 <div className="feature-intro">
   Understanding your website shouldn't come at the expense of your visitors'
-  privacy. liwan gives you useful insights while keeping the data on your server.
+  privacy. liwan gives you useful insights while keeping the data on your
+  server.
 </div>
 
 <CardGrid>
@@ -69,17 +76,17 @@ import img2 from "./../../assets/images/liwan-desktop.png";
   <FeatureCard title="Easy to self-host">
     <Server slot="icon" aria-hidden="true" />
     <p>
-      Run liwan as a [single binary](/install/binary/) or
-      [Docker container](/install/docker/).
-      The dashboard and database are built in, with no additional services to manage.
+      Run liwan as a [single binary](/install/binary/) or [Docker
+      container](/install/docker/). The dashboard and database are built in,
+      with no additional services to manage.
     </p>
   </FeatureCard>
   <FeatureCard title="Privacy first">
     <ShieldCheck slot="icon" aria-hidden="true" />
     <p>
-      No tracking cookies or cross-site tracking. <b>Your analytics data stays
-      on your server</b>, and raw IP addresses aren't recorded.
-      See [what liwan collects](/collected-data/).
+      No tracking cookies or cross-site tracking.{" "}
+      <b>Your analytics data stays on your server</b>, and raw IP addresses
+      aren't recorded. See [what liwan collects](/collected-data/).
     </p>
   </FeatureCard>
   <FeatureCard title="Collect only what you need">
@@ -99,8 +106,9 @@ import img2 from "./../../assets/images/liwan-desktop.png";
   <FeatureCard title="Single sign-on">
     <UsersRound slot="icon" aria-hidden="true" />
     <p>
-      Set up teams and [manage accounts](/guides/authentication/) with Google Workspace,
-      Microsoft Entra ID, or an OpenID Connect provider such as Keycloak or Dex.
+      Set up teams and [manage accounts](/guides/authentication/) with Google
+      Workspace, Microsoft Entra ID, or an OpenID Connect provider such as
+      Keycloak or Dex.
     </p>
   </FeatureCard>
 </CardGrid>
