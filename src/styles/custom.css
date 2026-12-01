@@ -316,7 +316,7 @@ h2 {
 	align-items: center;
 	color: var(--sl-color-white);
 	font-weight: 500;
-	font-size: clamp(1rem, 0.875rem + 0.35vw, 1.25rem);
+	font-size: 1.25rem;
 	line-height: 1.35;
 	gap: 0.3rem;
 	text-decoration: none;
@@ -793,6 +793,7 @@ html:not([data-has-hero]) {
 
 		.sidebar-pane {
 			inset-inline-start: max(0px, (100% - var(--docs-width)) / 2);
+			background-color: var(--sl-color-bg);
 		}
 	}
 
@@ -816,6 +817,10 @@ html:not([data-has-hero]) {
 	}
 
 	@media (min-width: 72rem) {
+		&[data-has-sidebar] {
+			--docs-nav-end: 3.5rem;
+		}
+
 		.right-sidebar {
 			inline-size: var(--sl-sidebar-width);
 			padding-block-start: var(--docs-nav-end);
