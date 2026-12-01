@@ -129,6 +129,10 @@ const starlightConfig = starlight({
 // https://astro.build/config
 export default defineConfig({
 	site: "https://liwan.dev",
+	prefetch: {
+		prefetchAll: true,
+		defaultStrategy: "hover",
+	},
 	fonts: [
 		{
 			provider: fontProviders.fontsource(),

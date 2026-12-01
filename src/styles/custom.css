@@ -1,3 +1,18 @@
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	::view-transition-old(root) {
+		display: none;
+	}
+
+	::view-transition-group(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
+}
+
 :root {
 	--sl-content-width: 50rem;
 	--sl-font:

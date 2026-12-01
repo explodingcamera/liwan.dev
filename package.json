@@ -11,13 +11,13 @@
 	},
 	"dependencies": {
 		"@liwan.dev/tracker": "^1.8.0",
-		"@lucide/astro": "^1.84.0"
+		"@lucide/astro": "^1.85.0"
 	},
 	"devDependencies": {
 		"@astrojs/starlight": "^0.43.2",
 		"@biomejs/biome": "^2.6.9",
 		"astro": "7.4.13",
-		"marked": "^18.3.0",
+		"marked": "^18.4.0",
 		"remark-frontmatter": "^5.0.0"
 	},
 	"trustedDependencies": [
