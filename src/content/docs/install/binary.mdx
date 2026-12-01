@@ -4,8 +4,6 @@ title: Single Binary
 
 import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
-The single binary is the simplest way to run liwan. It is self-contained and does not require a separate database service.
-
 liwan provides pre-built binaries for **Linux (x86_64/ARM64)** and **macOS (ARM64)**. Linux builds are statically linked with musl libc, so they should work on most Linux distributions.
 
 ## Installation
@@ -19,7 +17,7 @@ liwan provides pre-built binaries for **Linux (x86_64/ARM64)** and **macOS (ARM6
    <Tabs syncKey="os">
    <TabItem label="Linux x86_64">
 
-   ```sh
+   ```sh frame="none" wrap
    # Download the latest release for Linux x86_64
    curl -JLO 'https://github.com/explodingcamera/liwan/releases/latest/download/liwan-x86_64-unknown-linux-musl.tar.gz'
 
@@ -39,7 +37,7 @@ liwan provides pre-built binaries for **Linux (x86_64/ARM64)** and **macOS (ARM6
    </TabItem>
    <TabItem label="Linux ARM64">
 
-   ```sh
+   ```sh frame="none" wrap
    # Download the latest release for Linux ARM64
    curl -JLO 'https://github.com/explodingcamera/liwan/releases/latest/download/liwan-aarch64-unknown-linux-musl.tar.gz'
 
@@ -59,7 +57,7 @@ liwan provides pre-built binaries for **Linux (x86_64/ARM64)** and **macOS (ARM6
    </TabItem>
    <TabItem label="macOS ARM64">
 
-   ```sh
+   ```sh frame="none" wrap
    # Download the latest release for macOS ARM64
    curl -JLO 'https://github.com/explodingcamera/liwan/releases/latest/download/liwan-aarch64-apple-darwin.tar.gz'
 

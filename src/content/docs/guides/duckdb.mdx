@@ -1,6 +1,6 @@
 ---
-title: Performance Tuning
-description: Configure DuckDB memory and thread limits.
+title: Configuring DuckDB
+description: Configure DuckDB memory, threads, query spill storage, and checkpoints.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -11,7 +11,7 @@ import { Aside } from "@astrojs/starlight/components";
 </Aside>
 
 
-DuckDB is the embedded OLAP database used by liwan. The defaults suit most deployments, but you can adjust memory and thread limits for smaller servers or unusual workloads.
+liwan uses DuckDB to store and query events. The defaults suit most deployments, but you can adjust resource limits for smaller servers or unusual workloads.
 
 By default, DuckDB can use up to 80% of system memory and all available CPU cores. That is usually fine, but resource-constrained systems may need lower limits.
 
@@ -27,4 +27,14 @@ By default, DuckDB uses all available CPU cores.
 
 ## Disk Usage
 
-For large queries that do not fit in memory, DuckDB can spill intermediate results to disk. Use local storage for read-write database workloads. Consult DuckDB's storage guidance before using network-attached storage.
+For large queries that do not fit in memory, DuckDB can spill intermediate results to disk. By default, it writes these files to a directory next to the event database. Set `duckdb.temp_directory` to use a dedicated directory instead. Make sure liwan can write to it. In Docker, the path is inside the container, so mount the directory if you want to use a specific host disk.
+
+Set `duckdb.max_temp_directory_size` to limit how much disk space DuckDB can use for spill files, for example `10GiB`. This does not limit the size of the event database itself.
+
+Use local storage for read-write database workloads. Consult DuckDB's storage guidance before using network-attached storage.
+
+## Checkpoints
+
+A checkpoint writes changes from the write-ahead log (WAL) to the event database file. DuckDB automatically checkpoints when the WAL reaches `duckdb.checkpoint_threshold`, which defaults to `16 MiB`.
+
+To also checkpoint on a schedule, set `duckdb.checkpoint_interval` to a fixed duration such as `5m` or `1h`. Periodic checkpoints are off by default. Set `0s` to turn them off without changing the WAL size threshold.

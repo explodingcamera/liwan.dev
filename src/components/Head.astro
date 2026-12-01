@@ -1,8 +1,18 @@
 ---
 import StarlightHead from "@astrojs/starlight/components/Head.astro";
+import { Font } from "astro:assets";
+import socialPreview from "../assets/images/liwan-social-preview.png";
+
+const socialPreviewUrl = new URL(socialPreview.src, Astro.site);
 ---
 
-<meta property="og:image" content="/og-image.png" />
+<Font cssVariable="--font-google-sans-flex" preload={[{ subset: "latin" }]} />
+<Font cssVariable="--font-jetbrains-mono" />
+<meta property="og:image" content={socialPreviewUrl.href} />
+<meta property="og:image:width" content={String(socialPreview.width)} />
+<meta property="og:image:height" content={String(socialPreview.height)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={socialPreviewUrl.href} />
 <script>
   import { event, setProperties, trackPageviews } from "@liwan.dev/tracker";
   import type { EventProperties } from "@liwan.dev/tracker";
@@ -28,7 +38,7 @@ import StarlightHead from "@astrojs/starlight/components/Head.astro";
       track("open-demo", { placement: link.closest(".hero-images") ? "screenshot" : "hero" });
     } else if (link.href === "https://github.com/explodingcamera/liwan") {
       track("open-github", {
-        placement: link.closest("header") ? "header" : link.closest(".mobile-preferences") ? "menu" : "content",
+        placement: link.closest("header") ? "header" : link.closest("footer") ? "footer" : link.closest(".sidebar-actions") ? "menu" : "content",
       });
     }
   });

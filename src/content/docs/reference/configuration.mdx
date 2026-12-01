@@ -15,7 +15,7 @@ listen = "0.0.0.0:9042"
 
 # disable_favicons = true
 # data_dir = "./liwan-data"
-# session_duration = "14 days"
+# session_duration = "14d"
 
 # Client IP headers to try in order.
 # Presets: akamai, cloudflare, cloudfront, fastly, fly.
@@ -40,6 +40,10 @@ visitor_group_rotation_hour = 4
 [duckdb]
 # memory_limit = "1GB"
 # threads = 2
+# checkpoint_interval = "5m"
+# checkpoint_threshold = "64MiB"
+# temp_directory = "/path/to/liwan-duckdb-tmp"
+# max_temp_directory_size = "10GiB"
 
 [limits]
 report_timeout_seconds = 30
@@ -53,30 +57,40 @@ report_max_filter_value_bytes = 2048
 
 ## Configuration Options
 
-| TOML key | Environment variable | Default |
-| --- | --- | --- |
-| `base_url` | `LIWAN_BASE_URL` | `http://localhost:9042` |
-| `data_dir` | `LIWAN_DATA_DIR` | Platform data directory[^data-dir] |
-| `listen` | `LIWAN_LISTEN` | `0.0.0.0:9042` |
-| `disable_favicons` | `LIWAN_DISABLE_FAVICONS` | `false` |
-| `session_duration` | `LIWAN_SESSION_DURATION` | `14 days` |
-| `trusted_headers` | `LIWAN_TRUSTED_HEADERS` | `X-Forwarded-For` |
-| `trusted_proxies` | `LIWAN_TRUSTED_PROXIES` | `127.0.0.1/8`, `::1/128` |
-| `visitor_group_rotation_hour` | `LIWAN_VISITOR_GROUP_ROTATION_HOUR` | `4` |
-| `geoip.headers` | `LIWAN_GEOIP_HEADERS` | Empty |
-| `geoip.maxmind_account_id` | `LIWAN_MAXMIND_ACCOUNT_ID` | Empty |
-| `geoip.maxmind_license_key` | `LIWAN_MAXMIND_LICENSE_KEY` | Empty |
-| `geoip.maxmind_edition` | `LIWAN_MAXMIND_EDITION` | `GeoLite2-City` |
-| `geoip.maxmind_db_path` | `LIWAN_MAXMIND_DB_PATH` | Empty |
-| `duckdb.memory_limit` | `LIWAN_DUCKDB_MEMORY_LIMIT` | Empty |
-| `duckdb.threads` | `LIWAN_DUCKDB_THREADS` | CPU core count |
-| `limits.report_timeout_seconds` | `LIWAN_LIMITS_REPORT_TIMEOUT_SECONDS` | `30` |
-| `limits.report_max_concurrency` | `LIWAN_LIMITS_REPORT_MAX_CONCURRENCY` | `8` |
-| `limits.report_max_range_days` | `LIWAN_LIMITS_REPORT_MAX_RANGE_DAYS` | `3660` |
-| `limits.report_max_dimension_results` | `LIWAN_LIMITS_REPORT_MAX_DIMENSION_RESULTS` | `1000` |
-| `limits.report_max_datapoints` | `LIWAN_LIMITS_REPORT_MAX_DATAPOINTS` | `2000` |
-| `limits.report_max_filters` | `LIWAN_LIMITS_REPORT_MAX_FILTERS` | `20` |
-| `limits.report_max_filter_value_bytes` | `LIWAN_LIMITS_REPORT_MAX_FILTER_VALUE_BYTES` | `2048` |
+Each setting lists its TOML key first, followed by its environment variable.
+
+<div class="configuration-options">
+
+| Config Key | Default value |
+| --- | --- |
+| `base_url`<br />`LIWAN_BASE_URL` | `http://localhost:9042` |
+| `data_dir`<br />`LIWAN_DATA_DIR` | Platform data directory[^data-dir] |
+| `listen`<br />`LIWAN_LISTEN` | `0.0.0.0:9042` |
+| `disable_favicons`<br />`LIWAN_DISABLE_FAVICONS` | `false` |
+| `session_duration`<br />`LIWAN_SESSION_DURATION` | `14 days` |
+| `trusted_headers`<br />`LIWAN_TRUSTED_HEADERS` | `X-Forwarded-For` |
+| `trusted_proxies`<br />`LIWAN_TRUSTED_PROXIES` | `127.0.0.1/8`, `::1/128` |
+| `visitor_group_rotation_hour`<br />`LIWAN_VISITOR_GROUP_ROTATION_HOUR` | `4` |
+| `geoip.headers`<br />`LIWAN_GEOIP_HEADERS` | Empty |
+| `geoip.maxmind_account_id`<br />`LIWAN_MAXMIND_ACCOUNT_ID` | Empty |
+| `geoip.maxmind_license_key`<br />`LIWAN_MAXMIND_LICENSE_KEY` | Empty |
+| `geoip.maxmind_edition`<br />`LIWAN_MAXMIND_EDITION` | `GeoLite2-City` |
+| `geoip.maxmind_db_path`<br />`LIWAN_MAXMIND_DB_PATH` | Empty |
+| `duckdb.memory_limit`<br />`LIWAN_DUCKDB_MEMORY_LIMIT` | Empty |
+| `duckdb.threads`<br />`LIWAN_DUCKDB_THREADS` | CPU core count |
+| `duckdb.checkpoint_interval`<br />`LIWAN_DUCKDB_CHECKPOINT_INTERVAL` | Disabled (`0s`) |
+| `duckdb.checkpoint_threshold`<br />`LIWAN_DUCKDB_CHECKPOINT_THRESHOLD` | `16 MiB` |
+| `duckdb.temp_directory`<br />`LIWAN_DUCKDB_TEMP_DIRECTORY` | Directory next to the event database |
+| `duckdb.max_temp_directory_size`<br />`LIWAN_DUCKDB_MAX_TEMP_DIRECTORY_SIZE` | DuckDB's default limit |
+| `limits.report_timeout_seconds`<br />`LIWAN_LIMITS_REPORT_TIMEOUT_SECONDS` | `30` |
+| `limits.report_max_concurrency`<br />`LIWAN_LIMITS_REPORT_MAX_CONCURRENCY` | `8` |
+| `limits.report_max_range_days`<br />`LIWAN_LIMITS_REPORT_MAX_RANGE_DAYS` | `3660` |
+| `limits.report_max_dimension_results`<br />`LIWAN_LIMITS_REPORT_MAX_DIMENSION_RESULTS` | `1000` |
+| `limits.report_max_datapoints`<br />`LIWAN_LIMITS_REPORT_MAX_DATAPOINTS` | `2000` |
+| `limits.report_max_filters`<br />`LIWAN_LIMITS_REPORT_MAX_FILTERS` | `20` |
+| `limits.report_max_filter_value_bytes`<br />`LIWAN_LIMITS_REPORT_MAX_FILTER_VALUE_BYTES` | `2048` |
+
+</div>
 
 [^data-dir]: On Linux and macOS, this defaults to `$XDG_DATA_HOME/liwan/data` or `$HOME/.local/share/liwan/data`. On other platforms, it defaults to `./liwan-data`.
 

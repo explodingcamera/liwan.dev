@@ -1,0 +1,67 @@
+---
+import StarlightHeader from "@astrojs/starlight/components/Header.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+import SiteTitle from "./SiteTitle.astro";
+import SocialIcons from "./SocialIcons.astro";
+import ThemeSelect from "./ThemeSelect.astro";
+
+const { entry, hasSidebar } = Astro.locals.starlightRoute;
+---
+
+{entry.data.hero ? (
+  <StarlightHeader />
+) : (
+  <div class="docs-header">
+    <div class:list={{ "sidebar-title": hasSidebar }}><SiteTitle /></div>
+    <div class:list={["header-search", { "has-sidebar-search": hasSidebar }]}>
+      <Search />
+    </div>
+    {!hasSidebar && (
+      <div class="header-actions sl-hidden md:sl-flex print:hidden">
+        <SocialIcons />
+        <ThemeSelect />
+      </div>
+    )}
+  </div>
+)}
+
+<style>
+  .docs-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-nav-gap);
+    height: 100%;
+  }
+
+  .header-actions {
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header-search {
+    margin-inline-start: auto;
+  }
+
+  .header-search :global(button[data-open-modal]) {
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: var(--sl-text-xl);
+  }
+
+  .header-search :global(button[data-open-modal] > :is(span, kbd)) {
+    display: none;
+  }
+
+  @media (min-width: 50rem) {
+    .sidebar-title,
+    .has-sidebar-search :global(button[data-open-modal]) {
+      display: none;
+    }
+  }
+</style>

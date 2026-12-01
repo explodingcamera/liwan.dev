@@ -1,0 +1,111 @@
+---
+import StarlightPageFrame from "@astrojs/starlight/components/PageFrame.astro";
+import FooterLinks from "./FooterLinks.astro";
+import SiteTitle from "./SiteTitle.astro";
+
+const isHomepage = Astro.locals.starlightRoute.id === "";
+---
+
+<div class="site-shell">
+  <StarlightPageFrame>
+    <slot name="header" slot="header" />
+    <slot name="sidebar" slot="sidebar" />
+    <slot />
+  </StarlightPageFrame>
+  <footer class:list={["site-footer", { "home-footer": isHomepage }]}>
+    <div class="footer-inner">
+      {isHomepage && (
+        <div class="footer-main">
+          <SiteTitle />
+          <nav aria-label="Footer">
+            <div>
+              <p>Get started</p>
+              <ul>
+                <li><a href="/getting-started/">Installation</a></li>
+                <li><a href="https://demo.liwan.dev/p/liwan.dev" target="_blank" rel="noopener">Live demo</a></li>
+              </ul>
+            </div>
+            <div>
+              <p>Resources</p>
+              <ul>
+                <li><a href="/reference/configuration/">Configuration</a></li>
+                <li><a href="/collected-data/">Collected data</a></li>
+                <li><a href="/reference/changelog/">Changelog</a></li>
+                <li><a href="https://github.com/explodingcamera/liwan" target="_blank" rel="noopener">GitHub</a></li>
+              </ul>
+            </div>
+            <div>
+              <p>Contact</p>
+              <FooterLinks grouped />
+            </div>
+          </nav>
+        </div>
+      )}
+      {!isHomepage && <FooterLinks />}
+    </div>
+  </footer>
+</div>
+
+<style>
+  .site-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .site-shell > :global(.page) {
+    flex: 1;
+    min-height: 0;
+    --sl-main-pad: 0;
+  }
+  .site-footer {
+    padding: 1.5rem 1.5rem calc(1.125rem + env(safe-area-inset-bottom, 0px));
+    background: var(--sl-color-bg);
+  }
+  @media (min-width: 50rem) {
+    :global(html[data-has-sidebar]) .site-footer:not(.home-footer) {
+      margin-inline-start: calc(max(0px, (100% - var(--docs-width)) / 2) + var(--sl-sidebar-width));
+    }
+  }
+  .home-footer {
+    margin-block-start: clamp(3rem, 6vw, 5rem);
+    padding-block-start: 2.75rem;
+  }
+  .home-footer .footer-inner {
+    max-inline-size: 67.5rem;
+    margin-inline: auto;
+  }
+  .footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem 3rem;
+    margin-block-end: 1.5rem;
+  }
+  .footer-main nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(2rem, 6vw, 5rem);
+    font-size: var(--sl-text-sm);
+  }
+  .footer-main p {
+    margin-block-end: 0.375rem;
+    color: var(--sl-color-gray-3);
+  }
+  .footer-main ul {
+    list-style: none;
+    padding: 0;
+  }
+  .footer-main nav :global(a) {
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .footer-main nav :global(a:hover) {
+    text-decoration: underline;
+  }
+  @media (width < 50rem) {
+    .site-shell:has(:global(.sidebar-pane:popover-open)) .site-footer {
+      visibility: hidden;
+    }
+  }
+</style>

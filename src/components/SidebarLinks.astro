@@ -1,0 +1,93 @@
+---
+import { Badge } from "@astrojs/starlight/components";
+import { ArrowUpRight } from "@lucide/astro";
+
+type Props = {
+	entries: typeof Astro.locals.starlightRoute.sidebar;
+};
+
+const { entries } = Astro.props;
+---
+
+<ul>
+  {entries.map((entry) => (
+    <li>
+      {entry.type === "link" ? (
+        <a
+          {...(/^https?:\/\//.test(entry.href) && { target: "_blank", rel: "noopener" })}
+          {...entry.attrs}
+          href={entry.href}
+          aria-current={entry.isCurrent ? "page" : undefined}
+        >
+          {entry.label}
+          {/^https?:\/\//.test(entry.href) && <ArrowUpRight class="external-link" size={12} aria-hidden="true" />}
+          {entry.badge && <Badge {...entry.badge} />}
+        </a>
+      ) : (
+        <>
+          <span class="group-label">
+            {entry.label}
+            {entry.badge && <Badge {...entry.badge} />}
+          </span>
+          <Astro.self entries={entry.entries} />
+        </>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--sl-text-sm);
+    line-height: 1.4;
+  }
+
+  a,
+  .group-label {
+    display: block;
+    padding: 0.2rem 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+
+  .group-label {
+    margin-block-start: 0.75rem;
+    color: var(--sl-color-white);
+    font-variant-caps: all-small-caps;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  a:hover {
+    color: var(--sl-color-white);
+  }
+
+  a :global(.external-link) {
+    margin-inline-start: 0.25rem;
+    vertical-align: -0.1em;
+  }
+
+  a[aria-current="page"] {
+    color: light-dark(#000, #fff);
+    font-weight: 450;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (width < 50rem) {
+    ul {
+      font-size: var(--sl-text-base);
+    }
+
+    a {
+      padding-block: 0.3rem;
+    }
+  }
+</style>

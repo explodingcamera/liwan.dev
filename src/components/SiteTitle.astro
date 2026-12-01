@@ -1,0 +1,10 @@
+---
+import Logo from "../assets/favicon.svg";
+
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title sl-flex">
+  <Logo aria-hidden="true" />
+  <span translate="no">liwan</span>
+</a>

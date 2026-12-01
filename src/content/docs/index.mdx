@@ -3,82 +3,76 @@ title: Self-hosted, privacy-first web&nbsp;analytics
 description: Self-hosted, privacy-first web analytics with no tracking cookies or cross-site tracking.
 template: splash
 hero:
-  tagline: |
-    See your traffic in real time, and run everything as a single binary or Docker
-    container, with no additional services to manage.
   actions:
     - text: Get started
       link: /getting-started
       icon: right-arrow
       variant: primary
-    - text: Demo
+    - text: Live demo
       link: https://demo.liwan.dev/p/liwan.dev
       icon: external
       variant: minimal
 ---
 
-import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import { CardGrid, LinkButton, LinkCard } from "@astrojs/starlight/components";
 import { Image } from "astro:assets";
 import {
+  ArrowUpRight,
   ChartNoAxesCombined,
   CodeXml,
   Server,
   ShieldCheck,
   SlidersHorizontal,
   UsersRound,
-} from "lucide-astro";
-import DockerCommand from "../../components/DockerCommand.astro";
+} from "@lucide/astro";
 import FeatureCard from "../../components/FeatureCard.astro";
-import img from "./../../assets/images/liwan-desktop-dark.png";
-import img2 from "./../../assets/images/liwan-desktop.png";
+import GitHubIcon from "../../components/GitHubIcon.astro";
+import PreviewThemeToggle from "../../components/PreviewThemeToggle.astro";
+import dashboardDark from "../../assets/images/liwan-hero-dark.png";
+import dashboardLight from "../../assets/images/liwan-hero.png";
+import mobileDark from "../../assets/images/liwan-hero-mobile-dark.png";
+import mobileLight from "../../assets/images/liwan-hero-mobile.png";
 
-<div className="hero-images">
-  <a href="https://demo.liwan.dev/p/liwan.dev">
-    <Image
-      class="hero-image"
-      src={img}
-      alt="liwan dashboard in dark mode"
-      width={800}
-      widths={[400, 800, 1200]}
-      sizes="(max-width: 40rem) 100vw, 50vw"
-      format="png"
-    />
-  </a>
-  <a href="https://demo.liwan.dev/p/liwan.dev">
-    <Image
-      class="hero-image"
-      src={img2}
-      alt="liwan dashboard in light mode"
-      width={800}
-      widths={[400, 800, 1200]}
-      sizes="(max-width: 40rem) 100vw, 50vw"
-      format="png"
-    />
-  </a>
+<div class="hero-images not-content">
+  <div class="hero-preview-desktop">
+    <div class="hero-preview-bar">
+      <span class="hero-preview-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <PreviewThemeToggle />
+    </div>
+    <div class="hero-preview-scroll" role="region" aria-label="Desktop dashboard preview" tabIndex={0}>
+      <a class="hero-preview-link" href="https://demo.liwan.dev/p/liwan.dev" aria-label="Open the liwan dashboard demo" draggable="false">
+        <Image class="preview-dark" src={dashboardDark} alt="Dashboard with date comparison enabled" draggable="false" widths={[800, 1360]} sizes="(max-width: 67.5rem) 85vw, 60rem" format="png" />
+        <Image class="preview-light" src={dashboardLight} alt="Dashboard with date comparison enabled" draggable="false" widths={[800, 1360]} sizes="(max-width: 67.5rem) 85vw, 60rem" format="png" />
+      </a>
+    </div>
+  </div>
+  <div class="hero-preview-mobile">
+    <div class="hero-preview-scroll" role="region" aria-label="Mobile dashboard preview" tabIndex={0}>
+      <a class="hero-preview-link" href="https://demo.liwan.dev/p/liwan.dev" aria-label="Open the liwan dashboard demo" draggable="false">
+        <Image class="preview-dark" src={mobileDark} alt="Dashboard in the mobile layout" draggable="false" widths={[390, 780]} sizes="(width < 40rem) 26vw, 14rem" format="png" />
+        <Image class="preview-light" src={mobileLight} alt="Dashboard in the mobile layout" draggable="false" widths={[390, 780]} sizes="(width < 40rem) 26vw, 14rem" format="png" />
+      </a>
+    </div>
+  </div>
 </div>
 
 <section className="features">
-
-<div className="feature-intro">
-  Understanding your website shouldn't come at the expense of your visitors'
-  privacy. liwan gives you useful insights while keeping the data on your
-  server.
-</div>
 
 <CardGrid>
   <FeatureCard title="Understand your traffic">
     <ChartNoAxesCombined slot="icon" aria-hidden="true" />
     <p>
-      See your most-visited pages, traffic sources, and changes over time. The
-      dashboard updates in real time and filters bots by default.
+      See real-time data on your most-visited pages, traffic sources, and changes
+      over time. Built-in bot filtering helps keep automated traffic out of your
+      reports.
     </p>
   </FeatureCard>
-  <FeatureCard title="Easy to self-host">
+  <FeatureCard title="Run it on your own server">
     <Server slot="icon" aria-hidden="true" />
     <p>
-      Run liwan as a [single binary](/install/binary/) or [Docker
-      container](/install/docker/). The dashboard and database are built in,
-      with no additional services to manage.
+      Install Liwan as a [single binary](/install/binary/) or
+      [Docker container](/install/docker/). No need to set up any additional
+      services or databases.
     </p>
   </FeatureCard>
   <FeatureCard title="Privacy first">
@@ -89,21 +83,21 @@ import img2 from "./../../assets/images/liwan-desktop.png";
       aren't recorded. See [what liwan collects](/collected-data/).
     </p>
   </FeatureCard>
-  <FeatureCard title="Collect only what you need">
+  <FeatureCard title="Control what you collect">
     <SlidersHorizontal slot="icon" aria-hidden="true" />
     <p>
-      Choose what to collect and how long to keep it. Configure location detail,
-      campaign attribution, visitor grouping, and session metrics independently.
+      [Set how long to keep your data](/collected-data/#retention-and-pruning) and adjust location detail, campaign
+      tracking, visitor grouping, and session metrics.
     </p>
   </FeatureCard>
-  <FeatureCard title="Lightweight tracking">
+  <FeatureCard title="Easy to integrate">
     <CodeXml slot="icon" aria-hidden="true" />
     <p>
-      Add a small browser script with one line of HTML, or send events entirely
-      from your server. Use either approach with any framework or CMS.
+      [Add one script tag](/guides/tracking/) to your site, or send events directly from your server.
+      Track pageviews and custom events with any framework or CMS.
     </p>
   </FeatureCard>
-  <FeatureCard title="Single sign-on">
+  <FeatureCard title="No SSO tax">
     <UsersRound slot="icon" aria-hidden="true" />
     <p>
       Set up teams and [manage accounts](/guides/authentication/) with Google
@@ -113,15 +107,24 @@ import img2 from "./../../assets/images/liwan-desktop.png";
   </FeatureCard>
 </CardGrid>
 
+<section class="open-source">
+  <h2>Free &amp; Open Source, with every feature included</h2>
+  <p>
+    Liwan is available under the <a href="https://github.com/explodingcamera/liwan/blob/main/LICENSE.md">Apache 2.0 license</a>, with no paid edition.<br />
+    You can run it for personal or commercial use.
+  </p>
+  <LinkButton class="source-link" href="https://github.com/explodingcamera/liwan" target="_blank" rel="noopener">
+    <GitHubIcon size={16} />
+    <span>Source code</span>
+    <ArrowUpRight size={16} aria-hidden="true" />
+  </LinkButton>
+</section>
+
 <div className="try-options">
   <LinkCard title="Get the latest release" description="Download the latest liwan release from GitHub to run on your server." href="https://github.com/explodingcamera/liwan/releases/latest" />
-  <DockerCommand>
-
-```sh
-docker run -p 9042:9042 -v liwan-data:/data -e LIWAN_BASE_URL=http://localhost:9042 ghcr.io/explodingcamera/liwan:1.8
+```sh wrap
+docker run -p 9042:9042 -v liwan-data:/data -e LIWAN_BASE_URL=http://localhost:9042 ghcr.io/explodingcamera/liwan:1.9
 ```
-
-  </DockerCommand>
 </div>
 
 </section>

@@ -1,21 +1,26 @@
 ---
 title: Getting Started
-description: Get started with liwan in a few simple steps.
+description: Install Liwan and start collecting analytics for your first website.
 next: false
 ---
 
 import { LinkCard, CardGrid } from "@astrojs/starlight/components";
 
-liwan runs on your own server without a separate database or service. You can download the latest build for your platform from the [GitHub releases page](https://github.com/explodingcamera/liwan/releases/latest).
+The simplest way to run Liwan is as a [single binary](/install/binary/). If you already use [Docker](/install/docker/) or [Docker Compose](/install/docker-compose/), either works. You don’t need a separate database.
+
+For a low-traffic site, Liwan can run even on a small VPS or a Raspberry Pi at home. On smaller servers, you can [set DuckDB’s memory and thread limits](/guides/duckdb/).
+
+If you regularly run reports across millions of events, plan for at least 8 GB of RAM. More RAM can speed up large reports by reducing how much data DuckDB writes to disk during queries. Extra CPU cores can also help when several people use the dashboard at once.
 
 ## Installation
 
-<LinkCard
-  title="Single Binary"
-  description="Learn how to download and run the liwan binary on your server."
-  href="/install/binary"
-/>
+<div class="installation-options">
 <CardGrid>
+  <LinkCard
+    title="Single Binary"
+    description="Learn how to download and run the liwan binary on your server."
+    href="/install/binary"
+  />
   <LinkCard
     title="Docker"
     description="Run the latest liwan Docker image on your server."
@@ -27,6 +32,7 @@ liwan runs on your own server without a separate database or service. You can do
     href="/install/docker-compose"
   />
 </CardGrid>
+</div>
 
 ## Next Steps
 

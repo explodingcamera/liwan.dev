@@ -40,14 +40,9 @@ A reverse proxy can provide HTTPS and route public traffic to liwan while liwan 
 
 ## Client IP Headers
 
-liwan uses the client IP for visitor grouping, optional GeoIP lookup, and rate limiting. In 1.7, it accepts `X-Forwarded-For` from IPv4 and IPv6 loopback proxies by default. The Caddy configuration above works with these defaults because Caddy connects from loopback.
+liwan uses the client IP for visitor grouping, optional GeoIP lookup, and rate limiting. By default, it accepts `X-Forwarded-For` from IPv4 and IPv6 loopback proxies. The Caddy configuration above works with these defaults because Caddy connects from loopback.
 
-<Aside type="caution" title="Upgrading to 1.7">
-  If your proxy connects from another host, container, or network, add the
-  proxy's address to `trusted_proxies`. Otherwise, an untrusted private proxy
-  leaves events without a usable client IP. This affects visitor grouping,
-  MaxMind lookup, page-exit tracking, and login and event rate limits.
-</Aside>
+If your proxy connects from another host, container, or network, add its address or subnet to `trusted_proxies` so liwan can use the forwarded client IP.
 
 For a proxy on a Docker network, use the network's actual subnet. Docker's default bridge network is commonly `172.17.0.0/16`:
 

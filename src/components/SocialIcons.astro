@@ -1,0 +1,30 @@
+---
+import StarlightSocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import config from "virtual:starlight/user-config";
+import GitHubIcon from "./GitHubIcon.astro";
+
+const github = config.social?.find(({ icon }) => icon === "github");
+---
+
+{github && config.social?.length === 1 ? (
+  <a href={github.href} target="_blank" rel="me noopener" aria-label={github.label}>
+    <GitHubIcon size={18} />
+  </a>
+) : (
+  <StarlightSocialIcons />
+)}
+
+<style>
+  @layer starlight.core {
+    a {
+      display: flex;
+      padding: 0.5em;
+      margin: -0.5em;
+      color: var(--sl-color-text-accent);
+    }
+
+    a:hover {
+      color: var(--sl-color-white);
+    }
+  }
+</style>

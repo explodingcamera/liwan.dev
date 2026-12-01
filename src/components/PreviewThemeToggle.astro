@@ -1,0 +1,33 @@
+---
+import { Moon, Sun } from "@lucide/astro";
+---
+
+<button type="button" class="preview-theme-toggle" aria-label="Switch dashboard previews to dark mode">
+  <Sun class="preview-sun" aria-hidden="true" />
+  <Moon class="preview-moon" aria-hidden="true" />
+</button>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".preview-theme-toggle");
+  const previews = toggle?.closest<HTMLElement>(".hero-images");
+  if (toggle && previews) {
+    const root = document.documentElement;
+    const getTheme = () => previews.dataset.previewTheme ?? root.dataset.theme;
+    const updateLabel = () => {
+      const nextTheme = getTheme() === "dark" ? "light" : "dark";
+      toggle.setAttribute("aria-label", `Switch dashboard previews to ${nextTheme} mode`);
+    };
+
+    toggle.addEventListener("click", () => {
+      previews.dataset.previewTheme = getTheme() === "dark" ? "light" : "dark";
+      updateLabel();
+    });
+
+    new MutationObserver(() => {
+      delete previews.dataset.previewTheme;
+      updateLabel();
+    }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    updateLabel();
+  }
+</script>

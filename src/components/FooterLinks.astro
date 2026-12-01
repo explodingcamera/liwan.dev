@@ -1,0 +1,35 @@
+---
+const { grouped = false } = Astro.props;
+---
+
+<ul class:list={["footer-links", { grouped }]}>
+  <li><a href="mailto:hi@liwan.dev">hi@liwan.dev</a></li>
+  <li><a target="_blank" rel="noopener" href="https://henrygressmann.de/impressum">{grouped ? "Imprint" : "imprint"}</a></li>
+  <li><a target="_blank" rel="noopener" href="https://henrygressmann.de/privacy">{grouped ? "Privacy policy" : "privacy policy"}</a></li>
+</ul>
+
+<style>
+  .footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-links:not(.grouped) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    color: light-dark(
+      color-mix(in srgb, var(--sl-color-gray-3) 72%, var(--sl-color-bg)),
+      color-mix(in srgb, var(--sl-color-gray-3) 66%, var(--sl-color-bg))
+    );
+  }
+  .footer-links:not(.grouped) a {
+    color: inherit;
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+  }
+  .footer-links:not(.grouped) a:is(:hover, :focus-visible) {
+    color: var(--sl-color-white);
+  }
+</style>

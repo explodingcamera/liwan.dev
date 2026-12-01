@@ -1,0 +1,95 @@
+---
+import SidebarPersister from "@astrojs/starlight/components/SidebarPersister.astro";
+import { Search } from "@lucide/astro";
+import SidebarLinks from "./SidebarLinks.astro";
+import SiteTitle from "./SiteTitle.astro";
+import SocialIcons from "./SocialIcons.astro";
+import ThemeSelect from "./ThemeSelect.astro";
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<SidebarPersister>
+  <div class="sidebar-brand"><SiteTitle /></div>
+  <SidebarLinks entries={sidebar} />
+</SidebarPersister>
+<div class="sidebar-actions">
+  <SocialIcons />
+  <ThemeSelect />
+  <button type="button" class="sidebar-search" aria-label={Astro.locals.t("search.label")}>
+    <Search aria-hidden="true" />
+  </button>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".sidebar-search");
+  button?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    button.focus();
+    document.querySelector<HTMLButtonElement>(".header-search button[data-open-modal]")?.click();
+  });
+</script>
+
+<style>
+  .sidebar-brand {
+    display: none;
+  }
+
+  .sidebar-actions {
+    --action-size: 2rem;
+    --icon-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-block-start: -0.5rem;
+    margin-inline-start: calc((var(--icon-size) - var(--action-size)) / 2);
+    padding-inline: 0.5rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .sidebar-actions :global(a),
+  .sidebar-actions :global(.theme-toggle),
+  .sidebar-search {
+    display: grid;
+    place-items: center;
+    width: var(--action-size);
+    height: var(--action-size);
+    margin: 0;
+    padding: 0;
+    color: inherit;
+  }
+
+  .sidebar-search {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sidebar-actions :global(svg) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .sidebar-actions :global(:is(a, button):is(:hover, :focus-visible)) {
+    color: var(--sl-color-white);
+  }
+
+  @media (width < 50rem) {
+    .sidebar-search {
+      display: none;
+    }
+
+    .sidebar-actions {
+      --action-size: 2.75rem;
+      --icon-size: 1.25rem;
+    }
+  }
+
+  @media (min-width: 50rem) {
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      padding-inline: 0.5rem;
+    }
+  }
+</style>
